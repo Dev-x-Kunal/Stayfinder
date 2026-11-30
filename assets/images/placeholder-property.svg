@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CCFBF1"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bgGrad)"/>
+  <rect x="210" y="130" width="380" height="250" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+  <path d="M185 155L400 75L615 155" stroke="#0F766E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="255" y="185" width="90" height="80" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="3"/>
+  <rect x="455" y="185" width="90" height="80" rx="8" fill="#F0FDFA" stroke="#0F766E" stroke-width="3"/>
+  <rect x="360" y="255" width="80" height="125" rx="8" fill="#0F766E"/>
+  <circle cx="422" cy="320" r="6" fill="#F59E0B"/>
+  <text x="400" y="430" text-anchor="middle" fill="#475569" font-family="system-ui, sans-serif" font-size="22" font-weight="600">StayFinder Verified Accommodation</text>
+</svg>

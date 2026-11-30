@@ -1,0 +1,458 @@
+/* ==========================================================================
+   StayFinder Shared Stylesheet
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--sf-font-sans);
+  background-color: var(--sf-bg);
+  color: var(--sf-text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--sf-text);
+}
+
+a {
+  color: var(--sf-primary);
+  text-decoration: none;
+  transition: var(--sf-transition);
+}
+
+a:hover {
+  color: var(--sf-primary-hover);
+}
+
+/* Custom Bootstrap Primary Buttons */
+.btn-primary {
+  background-color: var(--sf-primary);
+  border-color: var(--sf-primary);
+  font-weight: 600;
+  border-radius: var(--sf-radius-sm);
+  padding: 0.55rem 1.25rem;
+  transition: var(--sf-transition);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--sf-primary-hover);
+  border-color: var(--sf-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+}
+
+.btn-outline-primary {
+  color: var(--sf-primary);
+  border-color: var(--sf-primary);
+  font-weight: 600;
+  border-radius: var(--sf-radius-sm);
+  transition: var(--sf-transition);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--sf-primary);
+  border-color: var(--sf-primary);
+  color: #ffffff;
+}
+
+.btn-accent {
+  background-color: var(--sf-accent);
+  border-color: var(--sf-accent);
+  color: #0f172a;
+  font-weight: 700;
+  border-radius: var(--sf-radius-sm);
+  transition: var(--sf-transition);
+}
+
+.btn-accent:hover {
+  background-color: var(--sf-accent-hover);
+  border-color: var(--sf-accent-hover);
+  color: #0f172a;
+}
+
+/* Navbar */
+.sf-navbar {
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--sf-border);
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.sf-navbar .navbar-brand {
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--sf-text);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sf-navbar .nav-link {
+  font-weight: 500;
+  color: var(--sf-text-muted);
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--sf-radius-sm);
+}
+
+.sf-navbar .nav-link:hover,
+.sf-navbar .nav-link.active {
+  color: var(--sf-primary);
+  background-color: var(--sf-primary-light);
+}
+
+/* Hero Section */
+.sf-hero {
+  background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 55%, #fef3c7 120%);
+  border-bottom: 1px solid var(--sf-border);
+  padding: 4.5rem 0 4rem;
+}
+
+.sf-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--sf-primary-subtle);
+  color: var(--sf-primary-hover);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+}
+
+.sf-search-box {
+  background-color: var(--sf-surface);
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius-lg);
+  box-shadow: var(--sf-shadow-lg);
+  padding: 1rem;
+}
+
+/* Cards & Property Cards */
+.sf-card {
+  background-color: var(--sf-surface);
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius-lg);
+  box-shadow: var(--sf-shadow-sm);
+  transition: var(--sf-transition);
+}
+
+.sf-card:hover {
+  box-shadow: var(--sf-shadow-md);
+}
+
+.sf-property-card {
+  background-color: var(--sf-surface);
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--sf-shadow-sm);
+  transition: var(--sf-transition);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.sf-property-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sf-shadow-md);
+  border-color: #cbd5e1;
+}
+
+.sf-property-img-wrap {
+  position: relative;
+  height: 205px;
+  overflow: hidden;
+  background-color: var(--sf-surface-muted);
+}
+
+.sf-property-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.sf-property-card:hover .sf-property-img-wrap img {
+  transform: scale(1.04);
+}
+
+.sf-property-type-badge {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  background-color: rgba(15, 23, 42, 0.82);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+.sf-fav-btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--sf-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--sf-shadow-sm);
+  transition: var(--sf-transition);
+}
+
+.sf-fav-btn:hover,
+.sf-fav-btn.active {
+  color: var(--sf-danger);
+  transform: scale(1.08);
+}
+
+.sf-facility-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--sf-text-muted);
+  background-color: var(--sf-surface-muted);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+
+/* Feature / Step Icon Boxes */
+.sf-icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--sf-radius-md);
+  background-color: var(--sf-primary-light);
+  color: var(--sf-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+/* Empty State */
+.sf-empty-state {
+  background-color: var(--sf-surface);
+  border: 1px dashed #cbd5e1;
+  border-radius: var(--sf-radius-lg);
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.sf-empty-state i {
+  font-size: 2.75rem;
+  color: var(--sf-text-light);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+/* Toast Container */
+.sf-toast-container {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 1090;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+/* Footer */
+.sf-footer {
+  background-color: #0f172a;
+  color: #cbd5e1;
+  padding: 3rem 0 1.75rem;
+  margin-top: 4rem;
+}
+
+.sf-footer a {
+  color: #94a3b8;
+}
+
+.sf-footer a:hover {
+  color: #ffffff;
+}
+
+/* Auth & Role Pages (shared styles for upcoming Step 1.3) */
+.sf-auth-wrapper {
+  min-height: calc(100vh - 140px);
+  display: flex;
+  align-items: center;
+  padding: 2.5rem 0;
+}
+
+.sf-auth-card {
+  background-color: var(--sf-surface);
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius-xl);
+  box-shadow: var(--sf-shadow-md);
+  padding: 2.25rem;
+}
+
+/* Form Controls */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--sf-primary);
+  box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.16);
+}
+
+/* Role Selection Cards */
+.sf-role-card {
+  background-color: var(--sf-surface);
+  border: 2px solid var(--sf-border);
+  border-radius: var(--sf-radius-xl);
+  padding: 2rem;
+  height: 100%;
+  cursor: pointer;
+  transition: var(--sf-transition);
+  text-align: left;
+}
+
+.sf-role-card:hover {
+  border-color: var(--sf-primary);
+  transform: translateY(-4px);
+  box-shadow: var(--sf-shadow-md);
+}
+
+.sf-role-card .sf-icon-box {
+  width: 60px;
+  height: 60px;
+  font-size: 1.75rem;
+}
+
+/* Dashboard Header & Stat Cards */
+.sf-dashboard-header {
+  background-color: var(--sf-surface);
+  border-bottom: 1px solid var(--sf-border);
+  padding: 1.5rem 0;
+}
+
+.sf-stat-card {
+  background-color: var(--sf-surface);
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--sf-shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 100%;
+}
+
+.sf-stat-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--sf-text);
+}
+
+/* Filter Panel */
+.sf-filter-panel {
+  background-color: var(--sf-surface);
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--sf-shadow-sm);
+}
+
+@media (min-width: 992px) {
+  .sf-filter-sticky {
+    position: sticky;
+    top: 86px;
+  }
+}
+
+/* Property Details Gallery */
+.sf-gallery-main {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: var(--sf-radius-lg);
+  border: 1px solid var(--sf-border);
+  background-color: var(--sf-surface-muted);
+}
+
+.sf-gallery-thumb {
+  width: 84px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: var(--sf-radius-sm);
+  border: 2px solid transparent;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: var(--sf-transition);
+}
+
+.sf-gallery-thumb:hover,
+.sf-gallery-thumb.active {
+  opacity: 1;
+  border-color: var(--sf-primary);
+}
+
+/* Booking Status Badges */
+.sf-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+}
+
+.sf-status-pending {
+  background-color: var(--sf-warning-bg);
+  color: #854d0e;
+}
+
+.sf-status-accepted {
+  background-color: var(--sf-success-bg);
+  color: #166534;
+}
+
+.sf-status-rejected {
+  background-color: var(--sf-danger-bg);
+  color: #991b1b;
+}
+
+/* Image Upload Preview Thumbnails */
+.sf-upload-preview-item {
+  position: relative;
+  width: 88px;
+  height: 70px;
+  border-radius: var(--sf-radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--sf-border);
+}
+
+.sf-upload-preview-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+

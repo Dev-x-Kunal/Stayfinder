@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StayFinder – Smart PG, Hostel & Mess Discovery Platform</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 CSS & Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- StayFinder Custom Styles -->
+    <link rel="stylesheet" href="./css/variables.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <!-- Responsive Navigation Bar -->
+    <header class="sticky-top">
+      <nav class="navbar navbar-expand-lg sf-navbar">
+        <div class="container">
+          <a class="navbar-brand" href="./index.html">
+            <img src="./assets/images/logo.svg" alt="StayFinder Logo" width="36" height="36" />
+            <span>Stay<span class="text-primary">Finder</span></span>
+          </a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar"
+            aria-controls="mainNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+              <li class="nav-item">
+                <a class="nav-link active" href="./index.html">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#featured-stays">Explore Stays</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#how-it-works">How It Works</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#for-landlords">For Landlords</a>
+              </li>
+            </ul>
+
+            <div class="d-flex align-items-center gap-2">
+              <a href="./login.html" class="btn btn-outline-primary">Log In</a>
+              <a href="./signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="sf-hero">
+        <div class="container">
+          <div class="row align-items-center gy-4">
+            <div class="col-lg-10 mx-auto text-center">
+              <span class="sf-hero-badge">
+                <i class="bi bi-stars"></i>
+                Built for Students &amp; Working Professionals
+              </span>
+              <h1 class="display-5 fw-bold mb-3">
+                Find Verified <span class="text-primary">PGs, Hostels &amp; Messes</span> Near Your Campus or Office
+              </h1>
+              <p class="lead text-muted mx-auto mb-4" style="max-width: 680px;">
+                Compare monthly rents, room types, meal options, and amenities in seconds—then send direct booking enquiries to verified landlords.
+              </p>
+
+              <!-- Quick Search Box -->
+              <form id="hero-search-form" class="sf-search-box text-start mx-auto" style="max-width: 920px;">
+                <div class="row g-2 align-items-center">
+                  <div class="col-md-4">
+                    <label for="hero-location" class="form-label small fw-semibold text-muted mb-1">
+                      Location or Property Name
+                    </label>
+                    <div class="input-group">
+                      <span class="input-group-text bg-white border-end-0 text-muted">
+                        <i class="bi bi-geo-alt"></i>
+                      </span>
+                      <input
+                        type="text"
+                        id="hero-location"
+                        class="form-control border-start-0"
+                        placeholder="e.g., Bengaluru, Pune, Delhi"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="col-md-3">
+                    <label for="hero-type" class="form-label small fw-semibold text-muted mb-1">
+                      Accommodation Type
+                    </label>
+                    <select id="hero-type" class="form-select">
+                      <option value="all">All Types</option>
+                      <option value="PG">PG</option>
+                      <option value="Mess">Mess</option>
+                      <option value="Hostel">Hostel</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-3">
+                    <label for="hero-budget" class="form-label small fw-semibold text-muted mb-1">
+                      Max Monthly Budget
+                    </label>
+                    <select id="hero-budget" class="form-select">
+                      <option value="">Any Budget</option>
+                      <option value="6000">Up to ₹6,000</option>
+                      <option value="10000">Up to ₹10,000</option>
+                      <option value="15000">Up to ₹15,000</option>
+                    </select>
+                  </div>
+
+                  <div class="col-md-2 d-grid align-self-end">
+                    <button type="submit" class="btn btn-primary py-2">
+                      <i class="bi bi-search me-1"></i> Search
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <!-- Quick Trust Stats -->
+              <div class="d-flex flex-wrap justify-content-center gap-4 mt-4 text-muted small fw-medium">
+                <span><i class="bi bi-shield-check text-primary me-1"></i>Zero Brokerage</span>
+                <span><i class="bi bi-cup-hot text-primary me-1"></i>Veg &amp; Non-Veg Mess Options</span>
+                <span><i class="bi bi-lightning-charge text-primary me-1"></i>Direct Landlord Enquiries</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Stays Preview Section -->
+      <section id="featured-stays" class="py-5">
+        <div class="container">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+            <div>
+              <span class="text-primary fw-semibold small text-uppercase">Featured Listings</span>
+              <h2 class="h3 mb-1">Popular Stays &amp; Mess Facilities</h2>
+              <p class="text-muted mb-0">Filter by category below to preview the discovery experience.</p>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <div class="btn-group" role="group" aria-label="Filter preview by type">
+                <button type="button" class="btn btn-outline-primary btn-sm active" data-filter-type="all">
+                  All
+                </button>
+                <button type="button" class="btn btn-outline-primary btn-sm" data-filter-type="PG">
+                  PGs
+                </button>
+                <button type="button" class="btn btn-outline-primary btn-sm" data-filter-type="Mess">
+                  Mess
+                </button>
+                <button type="button" class="btn btn-outline-primary btn-sm" data-filter-type="Hostel">
+                  Hostels
+                </button>
+              </div>
+              <button type="button" id="reset-preview-btn" class="btn btn-light btn-sm border">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div id="featured-listings-grid" class="row g-4"></div>
+        </div>
+      </section>
+
+      <!-- How It Works Section -->
+      <section id="how-it-works" class="py-5 bg-white border-top border-bottom">
+        <div class="container">
+          <div class="text-center mb-5">
+            <span class="text-primary fw-semibold small text-uppercase">Simple Workflow</span>
+            <h2 class="h3 mt-1">How StayFinder Works</h2>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="sf-card p-4 h-100">
+                <div class="sf-icon-box mb-3">
+                  <i class="bi bi-person-check"></i>
+                </div>
+                <h5 class="fw-bold">1. Sign Up &amp; Pick Your Role</h5>
+                <p class="text-muted mb-0">
+                  Create one account and choose whether you want to continue as a <strong>Tenant</strong> searching for a stay or a <strong>Landlord</strong> listing properties.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="sf-card p-4 h-100">
+                <div class="sf-icon-box mb-3">
+                  <i class="bi bi-sliders"></i>
+                </div>
+                <h5 class="fw-bold">2. Filter What Matters</h5>
+                <p class="text-muted mb-0">
+                  Narrow down PGs, hostels, and messes by budget, room sharing, food preference, gender policy, Wi-Fi, AC, and bed availability.
+                </p>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="sf-card p-4 h-100">
+                <div class="sf-icon-box mb-3">
+                  <i class="bi bi-calendar2-check"></i>
+                </div>
+                <h5 class="fw-bold">3. Enquire &amp; Track Status</h5>
+                <p class="text-muted mb-0">
+                  Save favourites, send booking enquiries directly to landlords, and track approval status right from your dashboard.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Landlord CTA Banner -->
+      <section id="for-landlords" class="pt-5">
+        <div class="container">
+          <div class="sf-card p-4 p-md-5 bg-primary text-white border-0" style="background: linear-gradient(135deg, #0f766e, #115e59);">
+            <div class="row align-items-center gy-3">
+              <div class="col-lg-8">
+                <h2 class="h3 text-white mb-2">Own a PG, Hostel, or Student Mess?</h2>
+                <p class="mb-0 text-white-50">
+                  Publish your rooms with photos, manage bed availability in real time, and accept or review tenant enquiries from one clean dashboard.
+                </p>
+              </div>
+              <div class="col-lg-4 text-lg-end">
+                <a href="./signup.html" class="btn btn-accent btn-lg px-4">
+                  List Your Property <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="sf-footer">
+      <div class="container">
+        <div class="row gy-4 align-items-center">
+          <div class="col-md-6">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <img src="./assets/images/logo.svg" alt="StayFinder Logo" width="28" height="28" />
+              <span class="fw-bold text-white fs-5">StayFinder</span>
+            </div>
+            <p class="small text-secondary mb-0">
+              Smart PG, Hostel &amp; Mess Discovery Platform for students and working professionals.
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end small">
+            <a href="./index.html" class="me-3">Home</a>
+            <a href="#featured-stays" class="me-3">Explore</a>
+            <a href="./login.html" class="me-3">Log In</a>
+            <a href="./signup.html">Sign Up</a>
+            <div class="text-secondary mt-2">&copy; 2026 StayFinder. Built step-by-step for Hackathon Excellence.</div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Landing Page Module -->
+    <script type="module" src="./js/pages/landing.js"></script>
+  </body>
+</html>

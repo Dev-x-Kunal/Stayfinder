@@ -1,0 +1,53 @@
+/* ==========================================================================
+   StayFinder Design Tokens (CSS Variables)
+   Centralizes colors, typography, spacing, and shadows for consistency.
+   ========================================================================== */
+
+:root {
+  /* Brand Palette */
+  --sf-primary: #0f766e;         /* Deep Teal - trust & comfort */
+  --sf-primary-hover: #0d5e58;
+  --sf-primary-light: #f0fdfa;
+  --sf-primary-subtle: #ccfbf1;
+
+  --sf-accent: #f59e0b;          /* Warm Amber - highlights & ratings */
+  --sf-accent-hover: #d97706;
+  --sf-accent-light: #fef3c7;
+
+  /* Neutrals */
+  --sf-bg: #f8fafc;              /* Page background */
+  --sf-surface: #ffffff;         /* Cards, panels, modals */
+  --sf-surface-muted: #f1f5f9;   /* Secondary panels */
+  --sf-border: #e2e8f0;
+  --sf-text: #0f172a;            /* Headings & primary text */
+  --sf-text-muted: #475569;      /* Descriptions & labels */
+  --sf-text-light: #64748b;
+
+  /* Semantic Status Colors */
+  --sf-success: #16a34a;
+  --sf-success-bg: #dcfce7;
+  --sf-warning: #ca8a04;
+  --sf-warning-bg: #fef9c3;
+  --sf-danger: #dc2626;
+  --sf-danger-bg: #fee2e2;
+
+  /* Typography */
+  --sf-font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Radii & Shadows */
+  --sf-radius-sm: 0.5rem;
+  --sf-radius-md: 0.75rem;
+  --sf-radius-lg: 1rem;
+  --sf-radius-xl: 1.25rem;
+
+  --sf-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --sf-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --sf-shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.12);
+
+  /* Transitions */
+  --sf-transition: all 0.22s ease;
+
+  /* Bootstrap 5 Primary Theme Override */
+  --bs-primary: #0f766e;
+  --bs-primary-rgb: 15, 118, 110;
+}

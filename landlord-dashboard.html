@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Landlord Dashboard – StayFinder</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/variables.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <!-- Top Navbar -->
+    <header class="sticky-top">
+      <nav class="navbar navbar-expand-lg sf-navbar">
+        <div class="container">
+          <a class="navbar-brand" href="./index.html">
+            <img src="./assets/images/logo.svg" alt="StayFinder Logo" width="34" height="34" />
+            <span>Stay<span class="text-primary">Finder</span></span>
+          </a>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#landlordNavbar"
+            aria-controls="landlordNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="landlordNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-1">
+              <li class="nav-item">
+                <a class="nav-link active" href="#my-properties-section">My Properties</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#booking-requests-section">Booking Requests</a>
+              </li>
+            </ul>
+
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <span class="badge bg-warning-subtle text-warning-emphasis px-3 py-2">
+                <i class="bi bi-building-check me-1"></i>Landlord Mode
+              </span>
+              <a href="./role-select.html" class="btn btn-outline-primary btn-sm">
+                <i class="bi bi-arrow-left-right me-1"></i>Switch Role
+              </a>
+              <button type="button" id="landlord-logout-btn" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-box-arrow-right me-1"></i>Log Out
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Header -->
+      <section class="sf-dashboard-header">
+        <div class="container">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+              <h1 class="h3 mb-1">Landlord Management Console</h1>
+              <p class="text-muted small mb-0">
+                Welcome, <strong id="landlord-greeting-name">Landlord</strong> — manage your PG/Mess listings and tenant requests.
+              </p>
+            </div>
+            <button type="button" id="open-add-property-btn" class="btn btn-primary">
+              <i class="bi bi-plus-lg me-1"></i>Add New Property
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="container py-4">
+        <!-- Dashboard Statistics -->
+        <section class="row g-3 mb-5">
+          <div class="col-6 col-lg-3">
+            <div class="sf-stat-card">
+              <div>
+                <div class="text-muted small fw-medium">Total Properties</div>
+                <div id="stat-total-properties" class="sf-stat-value mt-1">0</div>
+              </div>
+              <div class="sf-icon-box">
+                <i class="bi bi-buildings"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <div class="sf-stat-card">
+              <div>
+                <div class="text-muted small fw-medium">Available Properties</div>
+                <div id="stat-available-properties" class="sf-stat-value mt-1 text-success">0</div>
+              </div>
+              <div class="sf-icon-box" style="background-color: var(--sf-success-bg); color: var(--sf-success);">
+                <i class="bi bi-check2-circle"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <div class="sf-stat-card">
+              <div>
+                <div class="text-muted small fw-medium">Total Enquiries</div>
+                <div id="stat-total-enquiries" class="sf-stat-value mt-1">0</div>
+              </div>
+              <div class="sf-icon-box" style="background-color: #e0f2fe; color: #0284c7;">
+                <i class="bi bi-chat-left-text"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <div class="sf-stat-card">
+              <div>
+                <div class="text-muted small fw-medium">Pending Requests</div>
+                <div id="stat-pending-requests" class="sf-stat-value mt-1 text-warning">0</div>
+              </div>
+              <div class="sf-icon-box" style="background-color: var(--sf-accent-light); color: var(--sf-accent-hover);">
+                <i class="bi bi-hourglass-split"></i>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Property Management Section -->
+        <section id="my-properties-section" class="mb-5">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <h2 class="h4 mb-1">My Properties</h2>
+              <p class="text-muted small mb-0">Edit details, toggle availability, or remove listings.</p>
+            </div>
+          </div>
+          <div id="landlord-properties-container"></div>
+        </section>
+
+        <!-- Booking Management Section -->
+        <section id="booking-requests-section">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <div>
+              <h2 class="h4 mb-1">Tenant Booking &amp; Enquiry Requests</h2>
+              <p class="text-muted small mb-0">Review tenant details and accept or reject enquiries.</p>
+            </div>
+            <select id="booking-status-filter" class="form-select form-select-sm" style="width: auto;">
+              <option value="all">All Statuses</option>
+              <option value="Pending">Pending Only</option>
+              <option value="Accepted">Accepted Only</option>
+              <option value="Rejected">Rejected Only</option>
+            </select>
+          </div>
+          <div id="landlord-bookings-container"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Add / Edit Property Modal -->
+    <div
+      class="modal fade"
+      id="propertyFormModal"
+      tabindex="-1"
+      aria-labelledby="propertyModalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <form id="property-form" class="modal-content" novalidate>
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold" id="propertyModalTitle">Add New Property</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+
+          <div class="modal-body">
+              <div id="property-form-alert"></div>
+              <input type="hidden" id="prop-id" />
+
+              <div class="row g-3">
+                <div class="col-md-8">
+                  <label for="prop-name" class="form-label small fw-semibold">Property Name</label>
+                  <input
+                    type="text"
+                    id="prop-name"
+                    class="form-control"
+                    placeholder="e.g., Sunrise Comfort PG"
+                    required
+                  />
+                </div>
+
+                <div class="col-md-4">
+                  <label for="prop-type" class="form-label small fw-semibold">Accommodation Type</label>
+                  <select id="prop-type" class="form-select" required>
+                    <option value="PG">PG</option>
+                    <option value="Mess">Mess</option>
+                    <option value="Hostel">Hostel</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="prop-location" class="form-label small fw-semibold">Area &amp; City</label>
+                  <input
+                    type="text"
+                    id="prop-location"
+                    class="form-control"
+                    placeholder="e.g., Indiranagar, Bengaluru"
+                    required
+                  />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="prop-address" class="form-label small fw-semibold">Full Address</label>
+                  <input
+                    type="text"
+                    id="prop-address"
+                    class="form-control"
+                    placeholder="Street, landmark, pincode"
+                    required
+                  />
+                </div>
+
+                <div class="col-md-4">
+                  <label for="prop-rent" class="form-label small fw-semibold">Monthly Rent (₹)</label>
+                  <input
+                    type="number"
+                    id="prop-rent"
+                    class="form-control"
+                    min="500"
+                    placeholder="e.g., 8500"
+                    required
+                  />
+                </div>
+
+                <div class="col-md-4">
+                  <label for="prop-room" class="form-label small fw-semibold">Room Type</label>
+                  <select id="prop-room" class="form-select">
+                    <option value="Single">Single</option>
+                    <option value="Double">Double</option>
+                    <option value="Triple">Triple</option>
+                    <option value="Shared">Shared</option>
+                  </select>
+                </div>
+
+                <div class="col-md-4">
+                  <label for="prop-beds" class="form-label small fw-semibold">Available Beds</label>
+                  <input type="number" id="prop-beds" class="form-control" min="0" value="3" required />
+                </div>
+
+                <div class="col-md-6">
+                  <label for="prop-food" class="form-label small fw-semibold">Food Availability</label>
+                  <select id="prop-food" class="form-select">
+                    <option value="Veg">Veg</option>
+                    <option value="Non-Veg">Non-Veg</option>
+                    <option value="Both">Both (Veg &amp; Non-Veg)</option>
+                    <option value="No Food">No Food</option>
+                  </select>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="prop-gender" class="form-label small fw-semibold">Gender Preference</label>
+                  <select id="prop-gender" class="form-select">
+                    <option value="Boys">Boys</option>
+                    <option value="Girls">Girls</option>
+                    <option value="Co-ed">Co-ed</option>
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <span class="form-label small fw-semibold d-block mb-1">Facilities</span>
+                  <div class="d-flex flex-wrap gap-3">
+                    <div class="form-check">
+                      <input class="form-check-input prop-facility" type="checkbox" value="Wi-Fi" id="pf-wifi" />
+                      <label class="form-check-label small" for="pf-wifi">Wi-Fi</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input prop-facility" type="checkbox" value="AC" id="pf-ac" />
+                      <label class="form-check-label small" for="pf-ac">AC</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input prop-facility" type="checkbox" value="Laundry" id="pf-laundry" />
+                      <label class="form-check-label small" for="pf-laundry">Laundry</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input prop-facility" type="checkbox" value="CCTV" id="pf-cctv" />
+                      <label class="form-check-label small" for="pf-cctv">CCTV</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input prop-facility" type="checkbox" value="Parking" id="pf-parking" />
+                      <label class="form-check-label small" for="pf-parking">Parking</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input prop-facility" type="checkbox" value="Power Backup" id="pf-power" />
+                      <label class="form-check-label small" for="pf-power">Power Backup</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <label for="prop-description" class="form-label small fw-semibold">Description</label>
+                  <textarea
+                    id="prop-description"
+                    class="form-control"
+                    rows="3"
+                    placeholder="Highlight nearby landmarks, rules, meal timings, and amenities..."
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="col-12">
+                  <label for="prop-images" class="form-label small fw-semibold">
+                    Upload Property Images (Multiple Allowed)
+                  </label>
+                  <input
+                    type="file"
+                    id="prop-images"
+                    class="form-control"
+                    accept="image/*"
+                    multiple
+                  />
+                  <div id="prop-images-preview" class="d-flex flex-wrap gap-2 mt-2"></div>
+                </div>
+              </div>
+            </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" id="save-property-btn" class="btn btn-primary">
+              Save Property
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <footer class="sf-footer">
+      <div class="container text-center small text-secondary">
+        &copy; 2026 StayFinder – Smart PG &amp; Mess Discovery Platform
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="./js/pages/landlordDashboard.js"></script>
+  </body>
+</html>
