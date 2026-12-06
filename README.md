@@ -21,3 +21,5 @@ StayFinder helps students and working professionals discover PG accommodations, 
 - `js/services/` – Supabase database operations (Phase 2+)
 - `js/auth/` – Authentication & route guards (Phase 2+)
 - `sql/` – PostgreSQL schema, RLS policies, and seed data (Phase 2+)
+
+- contributer name - MEGHNA PAUL
